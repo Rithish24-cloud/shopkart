@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopkart-api-service
+  namespace: shopkart
+spec:
+  type: ClusterIP
+  selector:
+    app: shopkart-api
+  ports:
+    - port: 80
+      targetPort: 8000

@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: shopkart-postgres
+    environment:
+      POSTGRES_DB: shopkart
+      POSTGRES_USER: shopkart
+      POSTGRES_PASSWORD: shopkartpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - shopkart_pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: shopkart-api
+    depends_on:
+      - postgres
+    environment:
+      APP_ENV: docker
+      DATABASE_URL: postgresql://shopkart:shopkartpass@postgres:5432/shopkart
+      SECRET_KEY: change-this-secret-key
+    ports:
+      - "8000:8000"
+
+volumes:
+  shopkart_pgdata:

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopKart</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ShopKart</div>
+    <input id="searchInput" class="search" placeholder="Search for products, brands and more" />
+    <button onclick="loadProducts()">Search</button>
+    <button onclick="showCart()">Cart <span id="cartCount">0</span></button>
+    <button onclick="showOrders()">Orders</button>
+    <button id="loginButton" onclick="openAuth()">Login</button>
+    <button id="logoutButton" onclick="logout()" class="hidden">Logout</button>
+  </header>
+
+  <section class="hero">
+    <h1>Big Saving Days</h1>
+    <p>Practice project for Kubernetes, Docker and database deployment.</p>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <div id="categories"></div>
+    </aside>
+
+    <section class="content">
+      <div id="message"></div>
+      <div id="products" class="grid"></div>
+      <div id="cartPanel" class="panel hidden"></div>
+      <div id="ordersPanel" class="panel hidden"></div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" onclick="closeAuth()">×</button>
+      <h2>Login / Register</h2>
+      <input id="name" placeholder="Name for register" />
+      <input id="email" placeholder="Email" />
+      <input id="password" placeholder="Password" type="password" />
+      <div class="row">
+        <button onclick="register()">Register</button>
+        <button onclick="login()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
